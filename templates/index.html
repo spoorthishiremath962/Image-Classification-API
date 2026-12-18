@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h2>ImageAI</h2>
+        <p>Smart Image Classification System</p>
+    </header>
+
+    <main class="container">
+
+        <h1>AI Image Classification</h1>
+        <p class="subtitle">
+            Upload an image and let Artificial Intelligence identify it.
+        </p>
+
+        <div class="upload-box">
+
+            <div class="upload-icon">📸</div>
+
+            <h3>Upload Your Image</h3>
+
+            <p>Choose a JPG, JPEG or PNG image (Maximum 5 MB)</p>
+
+            <input type="file" id="imageInput"
+                   accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+
+            <label for="imageInput" class="upload-btn">
+                Choose Image
+            </label>
+
+            <div id="previewContainer">
+                <img id="preview" alt="Image Preview">
+            </div>
+
+            <button id="classifyBtn" disabled>
+                Classify Image
+            </button>
+
+            <p id="message"></p>
+
+        </div>
+
+        <div id="result" class="result-box">
+
+            <h2>Classification Result</h2>
+
+            <p>Predicted Class:
+                <strong id="predictedClass">-</strong>
+            </p>
+
+            <p>Confidence Score:
+                <strong id="confidence">-</strong>
+            </p>
+
+            <h3>Top Predictions</h3>
+
+            <div id="topPredictions"></div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>AI Image Classification API | Machine Learning Project</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
